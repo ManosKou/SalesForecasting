@@ -55,19 +55,27 @@ def main():
 
     forecasts_2 = evaluate_forecasts(ordered_sales, window_size=2)
     forecasts_3 = evaluate_forecasts(ordered_sales, window_size=3)
+    forecasts_4 = evaluate_forecasts(ordered_sales, window_size=4)
+    
 
-    first_common_date = forecasts_3["date"].min()
+    first_common_date = forecasts_4["date"].min()
     mask_2 = forecasts_2["date"] >= first_common_date
     forecasts_2_common = forecasts_2[mask_2]
+    mask_3 = forecasts_3["date"] >= first_common_date
+    forecasts_3_common = forecasts_3[mask_3]
+
+    
 
     forecasts_2_mae = forecasts_2_common["moving_average_error"].mean()
-    forecasts_3_mae = forecasts_3["moving_average_error"].mean()
-    yesterday_mae = forecasts_3["yesterday_error"].mean()
+    forecasts_3_mae = forecasts_3_common["moving_average_error"].mean()
+    forecasts_4_mae = forecasts_4["moving_average_error"].mean()
+    yesterday_mae = forecasts_4["yesterday_error"].mean()
 
     print(f"Evaluation dates: {first_common_date:%Y-%m-%d} to "
           f"{forecasts_3['date'].max():%Y-%m-%d}")
     print(f"2-day moving average MAE: {forecasts_2_mae:.3f}")
     print(f"3-day moving average MAE: {forecasts_3_mae:.3f}")
+    print(f"4-day moving average MAE: {forecasts_4_mae:.3f}")
     print(f"Previous-day baseline MAE: {yesterday_mae:.3f}")
 
 
